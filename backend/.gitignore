@@ -1,0 +1,61 @@
+# .NET build output
+**/bin/
+**/obj/
+**/publish/
+**/out/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet
+*.nupkg
+*.snupkg
+**/packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# User-specific / IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.rsuser
+*.DotSettings.user
+
+# Rider
+*.sln.iml
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs & temp
+*.log
+*.tmp
+*.temp
+~$*
+
+# Secrets & local config (never commit)
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json
+**/Properties/launchSettings.local.json
+
+# EF / tooling
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+
+# Docker local overrides (optional)
+docker-compose.override.yml

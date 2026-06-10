@@ -1,0 +1,34 @@
+@Api_HostAddress = http://127.0.0.1:5000
+
+### Root (redirects to Swagger)
+GET {{Api_HostAddress}}/
+
+### Health (liveness)
+GET {{Api_HostAddress}}/health
+
+### Health (readiness + DB)
+GET {{Api_HostAddress}}/health/ready
+
+### Login
+POST {{Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "password123"
+}
+
+### Active surveys
+GET {{Api_HostAddress}}/api/surveys?limit=20
+
+### Survey questions
+GET {{Api_HostAddress}}/api/surveys/1/questions?limit=20
+
+### Outlets
+GET {{Api_HostAddress}}/api/outlets?limit=20
+
+### Survey summary report
+GET {{Api_HostAddress}}/api/reports/survey-summary?surveyId=1&limit=20
+
+### Merchandiser performance report
+GET {{Api_HostAddress}}/api/reports/merchandiser-performance?limit=20

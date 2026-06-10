@@ -1,0 +1,31 @@
+# Root — see also backend/.gitignore and mobile/.gitignore
+
+# .NET
+**/bin/
+**/obj/
+**/publish/
+TestResults/
+
+# Flutter
+**/.dart_tool/
+**/.flutter-plugins-dependencies
+**/build/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.iml
+
+# Secrets
+.env
+.env.*
+!**/.env.example
+appsettings.*.local.json
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini

@@ -1,0 +1,51 @@
+name: survey-backend
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: survey-backend-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: survey_system
+      MYSQL_USER: survey_user
+      MYSQL_PASSWORD: survey_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  adminer:
+    image: adminer:latest
+    container_name: survey-backend-adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # Optional — use: docker compose --profile docker-api up -d
+  api:
+    profiles: ["docker-api"]
+    build:
+      context: .
+      dockerfile: Api/Dockerfile
+    container_name: survey-backend-api
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=mysql;Port=3306;Database=survey_system;User=survey_user;Password=survey_pass;"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
